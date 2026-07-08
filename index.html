@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>แต้มดี (TaemDee) — ระบบสมาชิกสะสมแต้มบน LINE สำหรับร้านของคุณ</title>
+<meta name="description" content="ระบบสมาชิกสะสมแต้ม E-Stamp และแลกโปรโมชั่นบน LINE ในชื่อและโลโก้ร้านคุณเอง ข้อมูลลูกค้าเป็นของร้าน 100% มีคนดูแลจริง เริ่มต้น 890 บาท/เดือน"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --brown:#3b2314; --brown2:#5a3826; --tan:#8b6f5e; --cream:#f5f0eb;
+    --cream2:#faf7f3; --gold:#c9a227; --green:#27ae60; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Prompt',sans-serif;color:var(--brown);background:var(--white);line-height:1.7}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* ===== Nav ===== */
+  nav{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #eee4da;z-index:50}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{font-size:24px;font-weight:700;color:var(--brown)}
+  .logo span{color:var(--gold);font-weight:500;font-size:16px}
+  .nav-links{display:flex;gap:22px;align-items:center;font-size:15px}
+  .nav-links a{color:var(--brown2);text-decoration:none}
+  .nav-links a:hover{color:var(--brown)}
+  .btn{display:inline-block;background:var(--brown);color:#fff;padding:11px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15.5px;transition:.2s;border:none;cursor:pointer}
+  .btn:hover{background:var(--brown2);transform:translateY(-1px)}
+  .btn-line{background:#06c755}
+  .btn-line:hover{background:#05a648}
+  .btn-ghost{background:transparent;color:var(--brown);border:2px solid var(--brown)}
+  .btn-ghost:hover{background:var(--cream)}
+  @media(max-width:640px){.nav-links a:not(.btn){display:none}}
+
+  /* ===== Hero ===== */
+  header{background:linear-gradient(160deg,var(--cream2) 0%,var(--cream) 60%,#efe5da 100%);padding:70px 0 60px;text-align:center}
+  .hero-badge{display:inline-block;background:#fff;border:1px solid #e5d8cc;color:var(--tan);font-size:13.5px;padding:6px 16px;border-radius:999px;margin-bottom:22px}
+  h1{font-size:clamp(30px,5.4vw,48px);line-height:1.35;font-weight:700}
+  h1 em{font-style:normal;color:var(--gold)}
+  .hero-sub{max-width:640px;margin:18px auto 30px;color:var(--brown2);font-size:clamp(15.5px,2.4vw,18px);font-weight:300}
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .hero-note{margin-top:16px;font-size:13.5px;color:var(--tan)}
+  .phone-mock{margin:48px auto 0;max-width:340px;background:var(--brown);border-radius:28px;padding:14px 12px;box-shadow:0 24px 60px rgba(59,35,20,.25)}
+  .phone-screen{background:#fff;border-radius:18px;overflow:hidden;text-align:left}
+  .chat-head{background:#06c755;color:#fff;padding:10px 16px;font-size:14px;font-weight:600}
+  .chat-body{padding:14px;background:#e8f0e9;display:flex;flex-direction:column;gap:10px}
+  .bubble{background:#fff;border-radius:14px;padding:10px 14px;font-size:13px;max-width:85%;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .bubble b{color:var(--brown)}
+  .bubble .pts{font-size:20px;font-weight:700;color:var(--brown)}
+  .bubble .tag{display:inline-block;background:var(--cream);color:var(--tan);border-radius:6px;font-size:11px;padding:2px 8px;margin-top:4px}
+
+  /* ===== Sections ===== */
+  section{padding:70px 0}
+  .sec-title{text-align:center;font-size:clamp(24px,3.6vw,32px);font-weight:700;margin-bottom:10px}
+  .sec-sub{text-align:center;color:var(--tan);max-width:560px;margin:0 auto 44px;font-weight:300}
+  .alt{background:var(--cream2)}
+
+  /* ===== Features ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid #eee4da;border-radius:16px;padding:24px;transition:.2s}
+  .card:hover{box-shadow:0 10px 30px rgba(59,35,20,.08);transform:translateY(-2px)}
+  .card .ico{font-size:30px;margin-bottom:10px}
+  .card h3{font-size:17px;margin-bottom:6px}
+  .card p{font-size:14.5px;color:var(--brown2);font-weight:300}
+
+  /* ===== Steps ===== */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;counter-reset:step}
+  .step{background:#fff;border-radius:16px;padding:28px 24px;text-align:center;border:1px solid #eee4da}
+  .step .num{width:44px;height:44px;border-radius:50%;background:var(--brown);color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+  .step h3{font-size:17px;margin-bottom:6px}
+  .step p{font-size:14.5px;color:var(--brown2);font-weight:300}
+  .steps-note{text-align:center;margin-top:24px;color:var(--tan);font-size:15px}
+
+  /* ===== Pricing ===== */
+  .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;max-width:900px;margin:0 auto}
+  .price{background:#fff;border:1px solid #eee4da;border-radius:20px;padding:34px 28px;text-align:center;position:relative}
+  .price.hot{border:2px solid var(--brown);box-shadow:0 16px 40px rgba(59,35,20,.12)}
+  .hot-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;font-size:13px;font-weight:600;padding:4px 18px;border-radius:999px}
+  .price h3{font-size:19px;margin-bottom:4px}
+  .price .amount{font-size:38px;font-weight:700;margin:10px 0 2px}
+  .price .amount small{font-size:15px;font-weight:400;color:var(--tan)}
+  .price .per{color:var(--tan);font-size:13.5px;margin-bottom:18px}
+  .price ul{list-style:none;text-align:left;margin:0 0 24px;font-size:14.5px;font-weight:300}
+  .price li{padding:7px 0;border-bottom:1px dashed #eee4da;padding-left:26px;position:relative}
+  .price li::before{content:'✓';position:absolute;left:2px;color:var(--green);font-weight:700}
+  .price li:last-child{border:none}
+  .annual{max-width:900px;margin:26px auto 0;background:var(--cream);border-radius:14px;padding:16px 24px;text-align:center;font-size:15px}
+  .annual b{color:var(--brown)}
+  .setup-note{text-align:center;margin-top:14px;font-size:13.5px;color:var(--tan)}
+
+  /* ===== FAQ ===== */
+  .faq{max-width:760px;margin:0 auto}
+  details{background:#fff;border:1px solid #eee4da;border-radius:14px;margin-bottom:12px;overflow:hidden}
+  summary{padding:18px 22px;font-weight:600;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  summary::after{content:'+';font-size:22px;color:var(--tan);flex-shrink:0}
+  details[open] summary::after{content:'−'}
+  details .ans{padding:0 22px 18px;font-size:14.5px;color:var(--brown2);font-weight:300}
+
+  /* ===== CTA / Footer ===== */
+  .final{background:linear-gradient(150deg,var(--brown) 0%,#2a1810 100%);color:#fff;text-align:center;padding:80px 20px}
+  .final h2{font-size:clamp(24px,3.8vw,34px);margin-bottom:12px}
+  .final p{color:#d9c9bc;max-width:520px;margin:0 auto 30px;font-weight:300}
+  footer{background:#241309;color:#a08a7a;text-align:center;padding:26px 20px;font-size:13.5px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="logo">แต้มดี <span>TaemDee</span></div>
+    <div class="nav-links">
+      <a href="#features">ฟีเจอร์</a>
+      <a href="#how">วิธีเริ่มใช้</a>
+      <a href="#pricing">ราคา</a>
+      <a href="#faq">คำถามที่พบบ่อย</a>
+      <a class="btn btn-line" href="https://line.me/R/ti/p/ton-mz" target="_blank">ทักไลน์เลย</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="hero-badge">☕ ออกแบบมาเพื่อร้านกาแฟ คาเฟ่ และร้านอาหารโดยเฉพาะ</div>
+    <h1>เปลี่ยนลูกค้าขาจร<br/>ให้เป็น<em>ขาประจำ</em> ด้วยระบบสมาชิกบน LINE</h1>
+    <p class="hero-sub">ลูกค้าสมัครสมาชิก สะสมแต้ม รับ E-Stamp และแลกโปรโมชั่น ได้ในแอป LINE ที่ใช้อยู่ทุกวัน — ในชื่อและโลโก้ร้านคุณเอง ไม่ต้องโหลดแอปเพิ่ม ไม่ต้องพกบัตร</p>
+    <div class="hero-cta">
+      <a class="btn btn-line" href="https://line.me/R/ti/p/ton-mz" target="_blank">💬 ปรึกษาฟรีทางไลน์</a>
+      <a class="btn btn-ghost" href="#pricing">ดูราคา</a>
+    </div>
+    <div class="hero-note">ติดตั้งเสร็จพร้อมใช้ภายใน 3–5 วัน</div>
+
+    <div class="phone-mock">
+      <div class="phone-screen">
+        <div class="chat-head">☕ ร้านของคุณ</div>
+        <div class="chat-body">
+          <div class="bubble">✅ <b>รับแต้มสำเร็จ!</b><br/><span class="pts">+6 แต้ม</span><br/>ซื้อสินค้า 150 บาท<br/><span class="tag">🎫 E-Stamp +1 (รวม 4 ดวง)</span><br/><span class="tag">🏅 ระดับ Silver</span></div>
+          <div class="bubble">🎂 สุขสันต์วันเกิดครับ! รับแต้มพิเศษ <b>+50 แต้ม</b> เป็นของขวัญจากทางร้าน</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2 class="sec-title">ทุกอย่างที่ร้านต้องมี ในระบบเดียว</h2>
+    <p class="sec-sub">ไม่ใช่ระบบสำเร็จรูปที่ทุกร้านเหมือนกันหมด — นี่คือระบบของร้านคุณ ปรับแต่งได้ตามที่ร้านต้องการ</p>
+    <div class="grid">
+      <div class="card"><div class="ico">🏪</div><h3>แบรนด์ร้านคุณ 100%</h3><p>ชื่อร้าน โลโก้ และหน้าตาระบบเป็นของร้านคุณทั้งหมด ลูกค้าเห็นแบรนด์คุณ ไม่ใช่แบรนด์คนอื่น</p></div>
+      <div class="card"><div class="ico">⭐</div><h3>แต้มจากยอดซื้อ + E-Stamp</h3><p>สะสมแต้มตามยอดเงิน และรับ E-Stamp ทุกครั้งที่มาใช้บริการ ตั้งอัตราเองได้ เปิด/ปิด E-Stamp ได้</p></div>
+      <div class="card"><div class="ico">🏅</div><h3>ระดับสมาชิก Bronze–Gold</h3><p>ลูกค้ายิ่งซื้อยิ่งได้ระดับสูงขึ้น พร้อมแต้มคูณพิเศษ กระตุ้นยอดซื้อซ้ำอย่างเป็นระบบ</p></div>
+      <div class="card"><div class="ico">🎁</div><h3>โปรโมชั่นและคูปอง</h3><p>สร้างโปรแลกแต้มได้ไม่จำกัด กำหนดช่วงเวลา โควต้า ความถี่การแลก พร้อมรหัสยืนยันกันใช้ซ้ำ</p></div>
+      <div class="card"><div class="ico">🎂</div><h3>แต้มวันเกิด อัตโนมัติ</h3><p>ระบบส่งคำอวยพรพร้อมแต้มพิเศษให้ลูกค้าในวันเกิดเอง — ลูกค้ารู้สึกพิเศษโดยร้านไม่ต้องทำอะไร</p></div>
+      <div class="card"><div class="ico">📣</div><h3>ส่งข้อความหาลูกค้า</h3><p>Broadcast โปรโมชั่นหาสมาชิกทั้งหมดหรือเลือกเฉพาะกลุ่ม เช่น เฉพาะระดับ Gold</p></div>
+      <div class="card"><div class="ico">📱</div><h3>พนักงานใช้ง่าย</h3><p>หน้าสแกน QR ให้แต้มบนมือถือเครื่องไหนก็ได้ ล็อกอินด้วย PIN ไม่ต้องซื้ออุปกรณ์เพิ่ม</p></div>
+      <div class="card"><div class="ico">📊</div><h3>รายงานส่งถึงเจ้าของทุกเดือน</h3><p>สมาชิกใหม่ ยอดซื้อ โปรยอดนิยม สรุปเข้า LINE เจ้าของร้านทุกวันที่ 1 — เห็นชัดว่าระบบคุ้มแค่ไหน</p></div>
+      <div class="card"><div class="ico">🔒</div><h3>ข้อมูลเป็นของร้าน + PDPA</h3><p>ข้อมูลลูกค้าดาวน์โหลดเก็บเองได้ทุกเมื่อ มีระบบขอความยินยอมถูกต้องตามกฎหมาย พร้อมสำรองข้อมูลทุกวันและเฝ้าระบบ 24 ชม.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <h2 class="sec-title">เริ่มใช้งานง่ายๆ ใน 3 ขั้นตอน</h2>
+    <p class="sec-sub">ร้านไม่ต้องมีความรู้เทคนิคใดๆ เราจัดการให้ทั้งหมด</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>คุยความต้องการ</h3><p>ทักไลน์มาคุยกัน ส่งชื่อร้าน โลโก้ และอัตราแต้มที่ต้องการ</p></div>
+      <div class="step"><div class="num">2</div><h3>เราติดตั้งให้ทั้งหมด</h3><p>ตั้งค่าระบบ เชื่อม LINE ของร้าน ทำเมนู ใส่โปรโมชั่นเริ่มต้น</p></div>
+      <div class="step"><div class="num">3</div><h3>สอนใช้ แล้วเปิดรับสมาชิก</h3><p>สอนการใช้งานทีมร้าน แจก QR ให้ลูกค้าสแกนสมัคร เริ่มสะสมแต้มได้ทันที</p></div>
+    </div>
+    <div class="steps-note">⏱️ ทั้งหมดใช้เวลาเพียง 3–5 วัน</div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2 class="sec-title">ราคาตรงไปตรงมา ไม่มีค่าใช้จ่ายแอบแฝง</h2>
+    <p class="sec-sub">ไม่จำกัดจำนวนสมาชิก ไม่คิดค่าธรรมเนียมต่อรายการ</p>
+    <div class="price-grid">
+      <div class="price">
+        <h3>ค่าติดตั้ง</h3>
+        <div class="amount">4,900<small> บาท</small></div>
+        <div class="per">จ่ายครั้งเดียว</div>
+        <ul>
+          <li>ติดตั้งระบบในชื่อและโลโก้ร้าน</li>
+          <li>ตั้งค่า LINE OA + Rich Menu</li>
+          <li>ใส่โปรโมชั่นเริ่มต้นให้</li>
+          <li>สอนการใช้งานถึงที่ / ออนไลน์</li>
+        </ul>
+      </div>
+      <div class="price hot">
+        <div class="hot-badge">แนะนำ</div>
+        <h3>Standard</h3>
+        <div class="amount">890<small> บาท</small></div>
+        <div class="per">ต่อเดือน</div>
+        <ul>
+          <li>ฟีเจอร์ครบทุกอย่าง</li>
+          <li>เซิร์ฟเวอร์ + ค่าดูแลระบบ</li>
+          <li>สำรองข้อมูลอัตโนมัติทุกวัน</li>
+          <li>เฝ้าระบบ 24 ชม. ล่มรู้ทันที</li>
+          <li>รายงานสรุปรายเดือน</li>
+          <li>ช่วยเหลือทางแชท</li>
+        </ul>
+      </div>
+      <div class="price">
+        <h3>Premium</h3>
+        <div class="amount">1,490<small> บาท</small></div>
+        <div class="per">ต่อเดือน</div>
+        <ul>
+          <li>ทุกอย่างใน Standard</li>
+          <li>ปรับแก้ฟีเจอร์ตามขอ 1 เรื่อง/เดือน</li>
+          <li>ช่วยคิดแคมเปญ/โปรโมชั่น</li>
+          <li>ตอบด่วนภายใน 24 ชม.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="annual">💡 จ่ายรายปี<b>ลดทันที 2 เดือน</b> — Standard 8,900 บาท/ปี · Premium 14,900 บาท/ปี</div>
+    <div class="setup-note">ร้านรับผิดชอบเฉพาะค่า LINE Official Account ของร้านเอง (แพ็กเกจฟรีของ LINE เพียงพอสำหรับร้านส่วนใหญ่)</div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <h2 class="sec-title">คำถามที่พบบ่อย</h2>
+    <p class="sec-sub"></p>
+    <div class="faq">
+      <details>
+        <summary>ลูกค้าของร้านต้องโหลดแอปเพิ่มไหม?</summary>
+        <div class="ans">ไม่ต้องเลย — ทุกอย่างทำงานในแอป LINE ที่ลูกค้าใช้อยู่แล้ว แค่เพิ่มเพื่อน LINE ของร้านแล้วกดสมัครสมาชิก ใช้เวลาไม่ถึงนาที</div>
+      </details>
+      <details>
+        <summary>ต่างจากบัตรสะสมแต้มฟรีของ LINE ยังไง?</summary>
+        <div class="ans">บัตรฟรีของ LINE นับได้แค่จำนวนครั้ง แต่แต้มดีสะสมแต้มตามยอดซื้อจริง มีระดับสมาชิก แต้มวันเกิด รายงานรายเดือน และปรับแต่งได้ตามร้าน — เป็นเครื่องมือเพิ่มยอดขาย ไม่ใช่แค่บัตรตราปั๊ม</div>
+      </details>
+      <details>
+        <summary>ถ้าเลิกใช้ ข้อมูลลูกค้าจะเป็นยังไง?</summary>
+        <div class="ans">ข้อมูลเป็นของร้าน 100% ดาวน์โหลดทั้งหมดเก็บไว้ได้ทุกเมื่อจากหน้าจัดการร้าน ไฟล์เปิดได้ทั่วไป เราไม่ยึดข้อมูลไว้ต่อรอง</div>
+      </details>
+      <details>
+        <summary>ระบบล่มจะทำยังไง?</summary>
+        <div class="ans">มีระบบเฝ้าตลอด 24 ชั่วโมง — ถ้าระบบมีปัญหา ทีมดูแลได้รับแจ้งเตือนทันทีก่อนที่ร้านจะรู้ตัว และข้อมูลมีการสำรองอัตโนมัติทุกวัน 2 ชั้น</div>
+      </details>
+      <details>
+        <summary>ต้องซื้ออุปกรณ์อะไรเพิ่มไหม?</summary>
+        <div class="ans">ไม่ต้อง — เจ้าของร้านใช้มือถือหรือคอมที่มีอยู่ดูหลังบ้าน พนักงานใช้มือถือเครื่องไหนก็ได้สแกน QR ให้แต้ม</div>
+      </details>
+      <details>
+        <summary>พนักงานใช้ยากไหม ต้องอบรมนานหรือเปล่า?</summary>
+        <div class="ans">ง่ายมาก — พนักงานแค่ใส่ PIN เปิดหน้าสแกน แล้วสแกน QR จากมือถือลูกค้า ใส่ยอดเงิน กดยืนยัน จบ สอน 10 นาทีก็ใช้เป็น</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <h2>ลองคุยกันก่อน ไม่มีค่าใช้จ่าย</h2>
+  <p>เล่าให้ฟังว่าร้านคุณเป็นแบบไหน อยากให้ระบบสมาชิกช่วยอะไร — เราจะแนะนำตรงๆ ว่าเหมาะหรือไม่เหมาะ</p>
+  <a class="btn btn-line" style="font-size:17px;padding:14px 36px" href="https://line.me/R/ti/p/ton-mz" target="_blank">💬 ทักไลน์คุยกันเลย</a>
+</div>
+
+<footer>
+  แต้มดี (TaemDee) — ระบบสมาชิกสะสมแต้มบน LINE สำหรับร้านค้า<br/>
+  LINE ID: ton-mz · โทร: 062-989-6935 · อีเมล: pisit.srikij@gmail.com
+</footer>
+
+</body>
+</html>
